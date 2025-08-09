@@ -1,4 +1,4 @@
-name: CI
+name: Build immortalwrt for Redmi AX3000
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     steps:
       - name: Free disk space
         run: |
@@ -55,7 +55,25 @@ jobs:
             CONFIG_ALL_NONSHARED=y
             CONFIG_REPRODUCIBLE_DEBUG_INFO=y
 
+            CONFIG_PACKAGE_coreutils-sort=y
+            CONFIG_PACKAGE_luci-lib-fs=y
+            CONFIG_VSFTPD_USE_UCI_SCRIPTS=y
+            CONFIG_PACKAGE_luci-proto-batman-adv=y
+            CONFIG_PACKAGE_wpad-wolfssl=y
+            CONFIG_PACKAGE_wpad-basic-mbedtls=n
             CONFIG_PACKAGE_luci=y
+            CONFIG_PACKAGE_luci-theme-bootstrap=y
+            CONFIG_PACKAGE_uhttpd=y
+            CONFIG_PACKAGE_luci-mod-admin-full=y
+            CONFIG_PACKAGE_luci-base=y
+            CONFIG_PACKAGE_luci-lib-nixio=y
+            CONFIG_PACKAGE_luci-lib-ip=y
+            CONFIG_PACKAGE_rpcd=y
+            CONFIG_PACKAGE_uhttpd-mod-ubus=y
+            CONFIG_PACKAGE_luci-app-opkg=y
+            CONFIG_PACKAGE_luci-app-firewall=y
+            CONFIG_PACKAGE_luci-proto-ppp=y
+            CONFIG_PACKAGE_luci-proto-ipv6=y
           EOF
           make defconfig
 
@@ -89,7 +107,7 @@ jobs:
 
   release:
     needs: [ build ]
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     permissions:
       contents: write
     steps:
